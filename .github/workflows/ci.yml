@@ -65,6 +65,15 @@ jobs:
       - name: Build (Zero-Key Boot)
         run: pnpm build
 
+      - name: Repo invariants & spine validation
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts['doctor:invariants'] ? 0 : 1)"; then
+            pnpm run doctor:invariants
+          fi
+          if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts['spine:validate'] ? 0 : 1)"; then
+            pnpm run spine:validate
+          fi
+
       - name: Security audit
         if: ${{ inputs.run-audit }}
         run: pnpm audit --audit-level=high
