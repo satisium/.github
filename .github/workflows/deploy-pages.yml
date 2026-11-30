@@ -58,6 +58,10 @@ on:
         required: false
         type: string
         default: "false"
+      create-release:
+        required: false
+        type: boolean
+        default: false
     secrets:
       cloudflare-account-id:
         required: true
@@ -67,7 +71,7 @@ on:
         required: false
 
 permissions:
-  contents: read
+  contents: write
   deployments: write
 
 jobs:
@@ -75,7 +79,7 @@ jobs:
     name: Deploy to Cloudflare Pages
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       deployments: write
     concurrency:
       group: pages-${{ inputs.project-name }}-${{ inputs.branch }}
@@ -137,3 +141,11 @@ jobs:
             --project-name="${{ inputs.project-name }}" \
             --branch="${{ inputs.branch }}" \
             --commit-dirty=true
+
+      - name: Create CalVer GitHub Release
+        if: ${{ inputs.create-release && github.ref_name == 'main' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v$(date -u +%Y.%m.%d).${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
