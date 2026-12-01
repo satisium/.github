@@ -199,7 +199,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.cloudflare-account-id }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.cloudflare-api-token }}
         run: |
-          npx --yes wrangler@4 pages deploy "${{ inputs.directory }}" \
+          npx --yes wrangler@4.170.0 pages deploy "${{ inputs.directory }}" \
             --project-name="${{ inputs.project-name }}" \
             --branch="${{ inputs.branch }}" \
             --commit-dirty=true
