@@ -46,6 +46,10 @@ on:
         required: false
         type: string
         default: ""
+      require-ga-id:
+        required: false
+        type: boolean
+        default: false
       bing-site-verification:
         required: false
         type: string
@@ -154,6 +158,12 @@ jobs:
           fs.appendFileSync(process.env.GITHUB_ENV, `APP_VERSION=${next}\n`);
           console.log(`Computed next SemVer: v${next} (bump=${bump}, base=${base.join(".")})`);
           EOF
+
+      - name: Enforce GA4 Measurement ID
+        if: ${{ inputs.require-ga-id && inputs.app-env == 'production' && inputs.ga-measurement-id == '' }}
+        run: |
+          echo "::error::NEXT_PUBLIC_GA_MEASUREMENT_ID is required for production web apps (require-ga-id: true). Add it under Repo Settings > Secrets and variables > Actions > Variables."
+          exit 1
 
       - name: Build
         if: ${{ inputs.run-build }}
