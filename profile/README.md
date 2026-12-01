@@ -10,7 +10,6 @@ Satisium is a suite of code-native design engineering tools built for React, Nex
 | :--- | :--- | :--- |
 | **[Ease](https://ease.satisium.com)** | Local-first kinetic curve workbench for previewing, comparing, and exporting Bézier & Spring physics. | Live (`v1.0`) |
 | **[Satisium UI](https://ui.satisium.com)** | Open-code, `shadcn`-compatible animated React primitives and blocks. | Live |
-| **[Tweak](https://tweak.satisium.com)** | In-app visual workbench for live prop editing, Git-like UI branching, and clean AST write-back. | Building |
 
 ---
 
