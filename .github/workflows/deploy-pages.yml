@@ -46,10 +46,6 @@ on:
         required: false
         type: string
         default: ""
-      google-site-verification:
-        required: false
-        type: string
-        default: ""
       bing-site-verification:
         required: false
         type: string
@@ -170,7 +166,6 @@ jobs:
           NEXT_PUBLIC_POSTHOG_KEY: ${{ inputs.posthog-key }}
           NEXT_PUBLIC_POSTHOG_HOST: ${{ inputs.posthog-host }}
           NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ inputs.ga-measurement-id }}
-          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ inputs.google-site-verification }}
           NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ inputs.bing-site-verification }}
           NEXT_PUBLIC_SPONSOR_ENABLED: ${{ inputs.sponsor-enabled }}
           NEXT_PUBLIC_APP_VERSION: ${{ env.APP_VERSION }}
