@@ -10,7 +10,8 @@ Satisium is a suite of code-native design engineering tools built for React, Nex
 | :--- | :--- | :--- |
 | **[Ease](https://ease.satisium.com)** | Local-first kinetic curve workbench for previewing, comparing, and exporting Bézier & Spring physics. | Live (`v1.0`) |
 | **[Satisium UI](https://ui.satisium.com)** | Open-code, `shadcn`-compatible animated React primitives and blocks. | Live |
+| **[Satisium Design System](https://github.com/satisium/design-system)** | Detached, zero-runtime pure W3C CSS color, typography, motion, and surface design system engine & `shadcn` registry (`r.satisium.com`). | In Development (`S2`) |
 
 ---
 
-[Website](https://satisium.com) · [X / Twitter](https://x.com/satisium) · [Discord](https://discord.gg/xQ5cPHmT7)
+[Website](https://satisium.com) · [X / Twitter](https://x.com/satisium) · [Discord](https://discord.gg/Jp3mJnqMT)
