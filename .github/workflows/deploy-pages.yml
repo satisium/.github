@@ -62,6 +62,18 @@ on:
         required: false
         type: boolean
         default: false
+      install-pnpm:
+        required: false
+        type: boolean
+        default: false
+      build-cmd:
+        required: false
+        type: string
+        default: "pnpm build"
+      package-json-path:
+        required: false
+        type: string
+        default: "package.json"
     secrets:
       cloudflare-account-id:
         required: true
@@ -89,22 +101,24 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup pnpm
-        if: ${{ inputs.run-build }}
+        if: ${{ inputs.run-build || inputs.install-pnpm }}
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Setup Node (with pnpm cache)
-        if: ${{ inputs.run-build }}
+        if: ${{ inputs.run-build || inputs.install-pnpm }}
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ inputs.node-version }}
           cache: pnpm
 
       - name: Install dependencies
-        if: ${{ inputs.run-build }}
+        if: ${{ inputs.run-build || inputs.install-pnpm }}
         run: pnpm install --frozen-lockfile
 
       - name: Compute SemVer (in-memory)
         if: ${{ inputs.create-release && github.ref_name == 'main' }}
+        env:
+          PACKAGE_JSON_PATH: ${{ inputs.package-json-path }}
         run: |
           git fetch --tags --force
           node - <<'EOF'
@@ -117,7 +131,8 @@ jobs:
             return 0;
           };
 
-          const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+          const pkgPath = process.env.PACKAGE_JSON_PATH || "package.json";
+          const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
           const pkgVer = parse(pkg.version || "0.1.0");
 
           const tags = execSync("git tag -l 'v[0-9]*.[0-9]*.[0-9]*'", { encoding: "utf8" })
@@ -154,7 +169,7 @@ jobs:
 
           const next = `${maj}.${min}.${pat}`;
           pkg.version = next;
-          fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+          fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
           fs.appendFileSync(process.env.GITHUB_ENV, `APP_VERSION=${next}\n`);
           console.log(`Computed next SemVer: v${next} (bump=${bump}, base=${base.join(".")})`);
           EOF
@@ -182,10 +197,10 @@ jobs:
           NEXT_PUBLIC_SENTRY_DSN: ${{ secrets.sentry-dsn }}
           SENTRY_DSN: ${{ secrets.sentry-dsn }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pnpm build
+        run: ${{ inputs.build-cmd }}
 
       - name: Setup Node (static)
-        if: ${{ !inputs.run-build }}
+        if: ${{ !(inputs.run-build || inputs.install-pnpm) }}
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ inputs.node-version }}

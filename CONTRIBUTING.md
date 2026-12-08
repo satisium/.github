@@ -22,4 +22,4 @@ Thank you for contributing to **Satisium**! Every product in the suite is built 
 5. Open a Pull Request targeting `main`. PRs are integrated via **Squash & Merge**, and branches are deleted immediately after merge.
 
 ## Community & Support
-Join the community on Discord: https://discord.gg/xQ5cPHmT7
+Join the community on Discord: https://discord.gg/Jp3mJnqMT
