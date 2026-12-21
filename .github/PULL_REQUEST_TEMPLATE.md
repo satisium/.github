@@ -10,4 +10,5 @@
 
 ## Verification
 - [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` passed locally
+- [ ] If present in `package.json`, DS v2.0 gates (`verify:design`, `verify:surface`, `surface:check`, `typeset:check`) passed locally
 - [ ] Zero secrets or `vercel` references introduced
