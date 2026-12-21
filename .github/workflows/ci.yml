@@ -114,3 +114,16 @@ jobs:
           if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts['spine:validate'] ? 0 : 1)"; then
             pnpm run spine:validate
           fi
+
+      - name: Design system v2 gates (progressive)
+        if: ${{ inputs.run-install }}
+        run: |
+          for script in verify:design verify:surface surface:check typeset:check; do
+            if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts[process.argv[1]] ? 0 : 1)" "$script"; then
+              echo "::group::pnpm run $script"
+              pnpm run "$script"
+              echo "::endgroup::"
+            else
+              echo "Skipping $script (not defined in package.json)"
+            fi
+          done
