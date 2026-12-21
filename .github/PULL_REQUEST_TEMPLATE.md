@@ -1,3 +1,7 @@
+## Linked Issue
+<!-- Required unless labeled `no-issue` (or Dependabot). Example: `Refs satisium/satisium-org#50` or `Closes #123`. -->
+Refs #
+
 ## Summary
 <!-- Describe what changed and why in 1–3 concise bullet points. -->
 - 

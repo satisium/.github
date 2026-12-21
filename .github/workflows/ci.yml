@@ -57,6 +57,29 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Validate PR issue linkage
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          if [ "$PR_AUTHOR" = "dependabot[bot]" ]; then
+            echo "Skipping issue linkage check for dependabot[bot]."
+            exit 0
+          fi
+          case ",$PR_LABELS," in
+            *",no-issue,"*)
+              echo "Skipping issue linkage check due to 'no-issue' label."
+              exit 0
+              ;;
+          esac
+          if printf '%s' "$PR_BODY" | grep -Eiq '(closes|fixes|refs)\s+(([a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+)?#[0-9]+)'; then
+            echo "Issue linkage verified."
+            exit 0
+          fi
+          echo "::error::PR body must reference an issue (e.g. 'Closes #123', 'Fixes #123', or 'Refs satisium/satisium-org#50'), or add the 'no-issue' label."
+          exit 1
+
   verify:
     name: Verify
     runs-on: ubuntu-latest

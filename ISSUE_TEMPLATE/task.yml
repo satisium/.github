@@ -1,0 +1,27 @@
+name: Task / Enhancement
+description: Propose a feature, maintenance task, or tracked work item.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal & Context
+      description: What problem does this solve and why does it matter?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Affected Repo(s)
+      placeholder: e.g. design-system, ui, ease
+    validations:
+      required: false
