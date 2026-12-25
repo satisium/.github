@@ -1,5 +1,5 @@
 ## Linked Issue
-<!-- Required unless labeled `no-issue` (or Dependabot). Example: `Refs satisium/satisium-org#50` or `Closes #123`. -->
+<!-- Required unless labeled `no-issue` (or Dependabot). Use `Refs #N` for multi-PR work & parent/`STRAT-*` issues (never auto-close prematurely). Reserve `Closes #N` / `Fixes #N` strictly for the final PR completing every acceptance criterion. -->
 Refs #
 
 ## Summary
