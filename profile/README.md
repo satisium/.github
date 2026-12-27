@@ -8,7 +8,7 @@
 
 [![Website](https://img.shields.io/badge/satisium.com-live-090809?style=flat-square)](https://satisium.com)
 [![License](https://img.shields.io/badge/license-MIT-090809?style=flat-square)](https://github.com/satisium)
-[![Discord](https://img.shields.io/badge/discord-join-090809?style=flat-square)](https://discord.gg/Jp3mJnqMT)
+[![Discord](https://img.shields.io/badge/discord-join-090809?style=flat-square)](https://discord.gg/hKz3jqAnAj)
 [![Sponsors](https://img.shields.io/badge/sponsor-satishkumarsajjan-090809?style=flat-square)](https://github.com/sponsors/satishkumarsajjan)
 
 Code-native design engineering tools built for React, Next.js, and Tailwind CSS. No proprietary design files, no lock-in — just raw, copy-owned, AI-legible code.
@@ -27,4 +27,4 @@ Code-native design engineering tools built for React, Next.js, and Tailwind CSS.
 
 ---
 
-[Website](https://satisium.com) · [Discord](https://discord.gg/Jp3mJnqMT) · [X](https://x.com/satisium) · [Threads](https://www.threads.com/@satisium) · [Instagram](https://www.instagram.com/satisium/) · [Email](mailto:hello@satisium.com) · [Sponsors](https://github.com/sponsors/satishkumarsajjan)
+[Website](https://satisium.com) · [Discord](https://discord.gg/hKz3jqAnAj) · [X](https://x.com/satisium) · [Threads](https://www.threads.com/@satisium) · [Instagram](https://www.instagram.com/satisium/) · [Email](mailto:hello@satisium.com) · [Sponsors](https://github.com/sponsors/satishkumarsajjan)
